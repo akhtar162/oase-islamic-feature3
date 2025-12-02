@@ -11,7 +11,8 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            /* Update background to match the requested dark green */
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); /* Emerald 900 to Emerald 950 */
             min-height: 100vh;
         }
         
@@ -20,20 +21,20 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #1e293b; 
+            background: #022c22; 
         }
         ::-webkit-scrollbar-thumb {
-            background: #475569; 
+            background: #065f46; /* Emerald 800 */
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #64748b; 
+            background: #10b981; /* Emerald 500 */
         }
 
         .glass-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .prayer-card {
@@ -43,6 +44,7 @@
         .prayer-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #10b981; /* Emerald 500 */
         }
 
         /* Animation for loading */
@@ -61,18 +63,18 @@
             animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
         }
 
-        /* Tab Active State */
+        /* Tab Active State - Updated to Green */
         .tab-active {
-            background-color: #4f46e5;
+            background-color: #059669; /* Emerald 600 */
             color: white;
         }
         .tab-inactive {
             background-color: transparent;
-            color: #64748b;
+            color: #4b5563;
         }
         .tab-inactive:hover {
-            background-color: #e0e7ff;
-            color: #4338ca;
+            background-color: #d1fae5; /* Emerald 100 */
+            color: #047857; /* Emerald 700 */
         }
     </style>
 </head>
@@ -83,7 +85,7 @@
         <!-- Header Section -->
         <div class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 tracking-tight">Jadwal Sholat & Kalender</h1>
-            <p class="text-slate-400 text-lg">Waktu ibadah akurat dengan penanggalan Hijriyah</p>
+            <p class="text-emerald-200 text-lg">Waktu ibadah akurat dengan penanggalan Hijriyah</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -91,7 +93,8 @@
             <!-- Left Column: Settings Form -->
             <div class="lg:col-span-4 space-y-6">
                 <div class="glass-card rounded-2xl p-6 shadow-xl sticky top-6">
-                    <div class="flex items-center space-x-2 mb-6 text-indigo-600">
+                    <!-- Updated Icon Color to Emerald -->
+                    <div class="flex items-center space-x-2 mb-6 text-emerald-700">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -103,24 +106,25 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                             <div>
                                 <label for="city" class="block text-sm font-semibold text-slate-600 mb-1.5">Kota</label>
-                                <input type="text" id="city" value="Jakarta" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-slate-700 placeholder-slate-400" placeholder="Contoh: Bandung">
+                                <!-- Updated focus rings to green/emerald -->
+                                <input type="text" id="city" value="Jakarta" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none text-slate-700 placeholder-slate-400" placeholder="Contoh: Bandung">
                             </div>
                             <div>
                                 <label for="country" class="block text-sm font-semibold text-slate-600 mb-1.5">Negara</label>
-                                <input type="text" id="country" value="Indonesia" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-slate-700 placeholder-slate-400">
+                                <input type="text" id="country" value="Indonesia" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none text-slate-700 placeholder-slate-400">
                             </div>
                         </div>
 
                         <div>
                             <label for="date" class="block text-sm font-semibold text-slate-600 mb-1.5">Tanggal</label>
-                            <input type="date" id="date" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-slate-700 cursor-pointer">
+                            <input type="date" id="date" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none text-slate-700 cursor-pointer">
                             <p class="text-xs text-slate-400 mt-1">Pilih tanggal untuk melihat jadwal spesifik.</p>
                         </div>
 
                         <div>
                             <label for="method" class="block text-sm font-semibold text-slate-600 mb-1.5">Metode Perhitungan</label>
                             <div class="relative">
-                                <select id="method" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all outline-none text-slate-700 appearance-none bg-white cursor-pointer text-sm">
+                                <select id="method" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none text-slate-700 appearance-none bg-white cursor-pointer text-sm">
                                     <option value="20">Kemenag RI (via Algeria/Egy)</option>
                                     <option value="11">Majlis Ugama Islam Singapura</option>
                                     <option value="1">Univ. Islamic Sciences, Karachi</option>
@@ -138,7 +142,8 @@
                             </div>
                         </div>
 
-                        <button id="getPrayerTimes" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transform transition hover:-translate-y-0.5 focus:ring-4 focus:ring-indigo-300 flex items-center justify-center space-x-2">
+                        <!-- Updated Button Gradient to Green -->
+                        <button id="getPrayerTimes" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transform transition hover:-translate-y-0.5 focus:ring-4 focus:ring-emerald-300 flex items-center justify-center space-x-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
@@ -167,9 +172,9 @@
                     </button>
                 </div>
 
-                <!-- Loading State -->
+                <!-- Loading State (Updated color) -->
                 <div id="loading" class="hidden h-96 glass-card rounded-2xl flex flex-col items-center justify-center p-8">
-                    <div class="relative w-16 h-16 text-indigo-600 loading-ring mb-4">
+                    <div class="relative w-16 h-16 text-emerald-600 loading-ring mb-4">
                         <svg class="animate-spin w-full h-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -178,10 +183,10 @@
                     <p class="text-slate-600 font-medium animate-pulse">Mengambil data jadwal & kalender...</p>
                 </div>
 
-                <!-- Empty State -->
+                <!-- Empty State (Updated color) -->
                 <div id="emptyState" class="h-96 glass-card rounded-2xl flex flex-col items-center justify-center p-8 text-center hidden">
-                    <div class="bg-indigo-50 p-4 rounded-full mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div class="bg-emerald-50 p-4 rounded-full mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                         </svg>
                     </div>
@@ -192,8 +197,8 @@
                 <!-- VIEW 1: DAILY RESULTS -->
                 <div id="dailyView" class="space-y-6 hidden">
                     
-                    <!-- Info Header -->
-                    <div class="glass-card rounded-2xl p-6 text-center sm:text-left sm:flex sm:items-center sm:justify-between border-l-4 border-l-indigo-500">
+                    <!-- Info Header (Updated border/colors) -->
+                    <div class="glass-card rounded-2xl p-6 text-center sm:text-left sm:flex sm:items-center sm:justify-between border-l-4 border-l-emerald-500">
                         <div>
                             <h2 class="text-2xl font-bold text-slate-800"><span id="displayCity">Jakarta</span>, <span id="displayCountry" class="text-slate-500 font-normal">ID</span></h2>
                             <p class="text-slate-500 mt-1 flex items-center justify-center sm:justify-start">
@@ -203,8 +208,8 @@
                                 <span id="displayDate">Senin, 1 Januari 2024</span>
                             </p>
                         </div>
-                        <div class="mt-4 sm:mt-0 bg-indigo-50 px-5 py-3 rounded-xl border border-indigo-100">
-                            <p class="text-xs text-indigo-600 font-bold uppercase tracking-wider mb-1">Hijriyah</p>
+                        <div class="mt-4 sm:mt-0 bg-emerald-50 px-5 py-3 rounded-xl border border-emerald-100">
+                            <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-1">Hijriyah</p>
                             <p id="hijriDate" class="text-slate-800 font-bold text-lg">-</p>
                         </div>
                     </div>
@@ -226,7 +231,7 @@
                             <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
                                 <tr>
                                     <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap">Tanggal</th>
-                                    <th scope="col" class="px-4 py-3 font-bold text-indigo-600 whitespace-nowrap">Hijriyah</th>
+                                    <th scope="col" class="px-4 py-3 font-bold text-emerald-600 whitespace-nowrap">Hijriyah</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Subuh</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Dzuhur</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Ashar</th>
@@ -244,7 +249,7 @@
             </div>
         </div>
 
-        <footer class="mt-12 text-center text-slate-500 text-sm">
+        <footer class="mt-12 text-center text-emerald-200/60 text-sm">
             <p>&copy; 2024 Aplikasi Jadwal Sholat. Data oleh Aladhan API.</p>
         </footer>
     </div>
@@ -283,39 +288,30 @@
             const dd = String(today.getDate()).padStart(2, '0');
             dateInput.value = `${yyyy}-${mm}-${dd}`;
             
-            let currentMode = 'daily'; // daily | monthly
-            let lastFetchedData = null; // store to prevent refetch if not needed
+            let currentMode = 'daily'; 
+            let lastFetchedData = null;
 
             // --- Hijri Translation Map ---
             const hijriMonthMap = {
-                'Muharram': 'Muharram',
-                'Safar': 'Safar',
-                'Rabi\' al-awwal': 'Rabiul Awal',
-                'Rabi\' al-thani': 'Rabiul Akhir',
-                'Jumada al-ula': 'Jumadil Awal',
-                'Jumada al-akhirah': 'Jumadil Akhir',
-                'Rajab': 'Rajab',
-                'Sha\'ban': 'Syaban',
-                'Ramadan': 'Ramadhan',
-                'Shawwal': 'Syawal',
-                'Dhu al-Qi\'dah': 'Dzulkaidah',
+                'Muharram': 'Muharram', 'Safar': 'Safar', 'Rabi\' al-awwal': 'Rabiul Awal',
+                'Rabi\' al-thani': 'Rabiul Akhir', 'Jumada al-ula': 'Jumadil Awal',
+                'Jumada al-akhirah': 'Jumadil Akhir', 'Rajab': 'Rajab', 'Sha\'ban': 'Syaban',
+                'Ramadan': 'Ramadhan', 'Shawwal': 'Syawal', 'Dhu al-Qi\'dah': 'Dzulkaidah',
                 'Dhu al-Hijjah': 'Dzulhijjah'
             };
 
-            const translateHijriMonth = (englishName) => {
-                return hijriMonthMap[englishName] || englishName;
-            };
+            const translateHijriMonth = (englishName) => hijriMonthMap[englishName] || englishName;
 
-            // --- Icons & Labels ---
+            // --- Icons & Labels (Updated colors to match green theme where appropriate) ---
             const prayerIcons = {
-                Fajr: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
-                Sunrise: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+                Fajr: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+                Sunrise: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
                 Dhuhr: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
                 Asr: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
-                Sunset: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
-                Maghrib: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
-                Isha: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
-                Imsak: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                Sunset: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
+                Maghrib: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
+                Isha: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`,
+                Imsak: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
             };
 
             const prayerNames = {
@@ -327,7 +323,6 @@
 
             // --- Logic ---
             
-            // Switch Tabs
             const switchTab = (mode) => {
                 currentMode = mode;
                 if (mode === 'daily') {
@@ -352,9 +347,7 @@
             tabDaily.addEventListener('click', () => switchTab('daily'));
             tabMonthly.addEventListener('click', () => switchTab('monthly'));
 
-            // Fetch Daily Data
             async function getDailyPrayerData(city, country, date, method) {
-                // Using timingsByCity for detailed daily data
                 const [year, month, day] = date.split('-');
                 const apiDate = `${day}-${month}-${year}`;
                 const apiUrl = `https://api.aladhan.com/v1/timingsByCity/${apiDate}?city=${city}&country=${country}&method=${method}`;
@@ -363,17 +356,14 @@
                 return await response.json();
             }
 
-            // Fetch Monthly Data
             async function getMonthlyPrayerData(city, country, date, method) {
                 const [year, month] = date.split('-');
-                // API for full month calendar
                 const apiUrl = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${city}&country=${country}&method=${method}`;
                 const response = await fetch(apiUrl);
                 if (!response.ok) throw new Error("Gagal mengambil data bulanan.");
                 return await response.json();
             }
 
-            // Render Daily
             const renderDaily = (data, city, country, dateDisplay) => {
                 const timings = data.timings;
                 const hijri = data.date.hijri;
@@ -382,7 +372,6 @@
                 displayCountry.textContent = country;
                 displayDate.textContent = dateDisplay;
                 
-                // Translated Hijri Date
                 const hijriMonthIndo = translateHijriMonth(hijri.month.en);
                 hijriDateDisplay.textContent = `${hijri.day} ${hijriMonthIndo} ${hijri.year}`;
 
@@ -396,9 +385,10 @@
                         const time = formatTime(timings[key]);
 
                         const card = document.createElement('div');
-                        card.className = 'glass-card prayer-card rounded-xl p-4 flex items-center space-x-4 border-l-4 border-transparent hover:border-indigo-500';
+                        // Updated card accent color to emerald
+                        card.className = 'glass-card prayer-card rounded-xl p-4 flex items-center space-x-4 border-l-4 border-transparent hover:border-emerald-500';
                         card.innerHTML = `
-                            <div class="bg-indigo-50 p-3 rounded-full flex-shrink-0">${icon}</div>
+                            <div class="bg-emerald-50 p-3 rounded-full flex-shrink-0">${icon}</div>
                             <div class="flex-1">
                                 <p class="text-sm font-medium text-slate-500 uppercase tracking-wide">${name}</p>
                                 <p class="text-2xl font-bold text-slate-800 font-mono">${time}</p>
@@ -409,7 +399,6 @@
                 });
             };
 
-            // Render Monthly
             const renderMonthly = (dataArray) => {
                 calendarBody.innerHTML = '';
                 
@@ -420,16 +409,15 @@
                     const hijriMonthIndo = translateHijriMonth(hijri.month.en);
 
                     const row = document.createElement('tr');
-                    row.className = 'hover:bg-indigo-50 transition-colors';
-                    
-                    // Highlight if it's the selected date (optional, skipping for simplicity)
+                    // Updated hover color
+                    row.className = 'hover:bg-emerald-50 transition-colors';
                     
                     row.innerHTML = `
                         <td class="px-4 py-3 font-medium text-slate-800">
                             ${date.gregorian.day} <span class="text-xs text-slate-400 hidden sm:inline">${date.gregorian.month.en}</span>
                         </td>
-                        <td class="px-4 py-3 text-indigo-600 font-semibold">
-                            ${hijri.day} <span class="text-xs text-indigo-400 hidden sm:inline">${hijriMonthIndo}</span>
+                        <td class="px-4 py-3 text-emerald-600 font-semibold">
+                            ${hijri.day} <span class="text-xs text-emerald-400 hidden sm:inline">${hijriMonthIndo}</span>
                         </td>
                         <td class="px-4 py-3">${formatTime(timings.Fajr)}</td>
                         <td class="px-4 py-3">${formatTime(timings.Dhuhr)}</td>
@@ -441,7 +429,6 @@
                 });
             };
 
-            // Main Handler
             getPrayerTimesBtn.addEventListener('click', async () => {
                 const city = cityInput.value.trim();
                 const country = countryInput.value.trim();
@@ -457,26 +444,18 @@
                 emptyState.classList.add('hidden');
                 dailyView.classList.add('hidden');
                 monthlyView.classList.add('hidden');
-                // Hide tabs temporarily during loading? No, keep them visible but inactive logic maybe.
                 
                 try {
-                    // Fetch BOTH daily and monthly data to populate both tabs
-                    // Optimization: We could fetch only active tab, but fetching both is safer for toggle experience
-                    
                     const dailyDataRaw = await getDailyPrayerData(city, country, selectedDate, method);
                     const monthlyDataRaw = await getMonthlyPrayerData(city, country, selectedDate, method);
 
                     if (dailyDataRaw.data && monthlyDataRaw.data) {
-                        // Render Daily
                         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
                         const dateObj = new Date(selectedDate);
                         const dateDisplay = dateObj.toLocaleDateString('id-ID', options);
                         renderDaily(dailyDataRaw.data, city, country, dateDisplay);
-
-                        // Render Monthly
                         renderMonthly(monthlyDataRaw.data);
 
-                        // Show Active View
                         if (currentMode === 'daily') {
                             dailyView.classList.remove('hidden');
                         } else {
@@ -488,14 +467,13 @@
                     }
                 } catch (error) {
                     console.error(error);
-                    alert("Gagal terhubung ke server. Pastikan koneksi internet lancar.");
+                    alert("Gagal terhubung ke server.");
                     emptyState.classList.remove('hidden');
                 } finally {
                     loadingIndicator.classList.add('hidden');
                 }
             });
 
-            // Initial state
             emptyState.classList.remove('hidden');
         });
     </script>
